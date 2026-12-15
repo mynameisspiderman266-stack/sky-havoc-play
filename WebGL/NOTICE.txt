@@ -1,0 +1,2 @@
+Sky Havoc / 大闹锦城 · mobile web edition 1.0.0
+Contains ForgeAX engine math and the bundled Rapier 3D runtime. See LICENSE-ForgeAX.txt and LICENSE-Rapier.txt (Apache 2.0).

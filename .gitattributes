@@ -1,0 +1,2 @@
+* text=auto eol=lf
+WebGL/** -text -filter -ident -working-tree-encoding
