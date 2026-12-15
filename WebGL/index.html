@@ -6,14 +6,22 @@
 <meta name="theme-color" content="#071830">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="化身捣蛋精灵，飞越锦城，穿环、追逐、召唤火龙卷。横屏双轮盘飞行动作游戏。">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="大闹锦城">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="description" content="化身捣蛋精灵，飞越锦城，穿环、追逐、召唤火龙卷。横屏双摇杆飞行动作游戏。">
 <meta property="og:image" content="./cover.jpg">
 <title>捣蛋精灵 · 大闹锦城</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 :root{font-family:system-ui,"Microsoft Yahei",sans-serif;color:#f1fbff;background:#061931}
 html,body{width:100%;height:100%;margin:0;touch-action:none;overflow:hidden;overscroll-behavior:none}
-#screen{position:fixed;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow:hidden;border:0;background:#061931}
+#screen{position:fixed;inset:0;overflow:hidden;border:0;background:#061931}
+@supports(height:100dvh){#screen{height:100dvh}}
+/* Only the HUD reads these distances. Both canvas layers remain edge-to-edge. */
+#safe{position:absolute;visibility:hidden;pointer-events:none;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #stage,#splash,canvas,#rotate{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .sideways #stage{inset:auto;top:0;left:100%;transform:rotate(90deg);transform-origin:0 0}
 canvas{display:block;outline:none}
@@ -21,7 +29,8 @@ canvas{display:block;outline:none}
 #rotate,#splash{background:radial-gradient(ellipse at 25% 12%,#164a7a,#061931 78%);display:flex;flex-flow:column;align-items:center;justify-content:center;gap:16px;text-align:center}
 #splash{background:linear-gradient(0deg,#04132cf5,#071d3c55 70%),url(./cover.jpg) center/cover;justify-content:flex-end;padding-bottom:8vh}
 #splash[hidden],#rotate{display:none}
-.upright #rotate{display:flex}
+.upright #rotate{display:flex;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px)}
+@media(max-height:610px){#rotate{gap:8px}#rotate img{width:min(100%,54vh)}}
 #rotate img{width:min(100%,68vh);border-block:2px solid #5affeb}
 .kicker{font-size:12px;letter-spacing:.22em;color:#6cffe7;font-weight:750}
 h1,h2,p{margin:0}
@@ -35,14 +44,15 @@ button{font:700 16px system-ui;color:#081d36;background:#59ffea;padding:13px 30p
 </head>
 <body>
 <main id="screen">
+ <div id="safe" aria-hidden="true"></div>
  <div id="stage">
   <canvas id="city" aria-hidden="true"></canvas>
-  <canvas id="hud" aria-label="大闹锦城。左摇杆移动，右侧技能轮盘，中心普攻，滑动空白区域转向。"></canvas>
+  <canvas id="hud" aria-label="大闹锦城。左杆水平移动。按住右下角普攻连发，拖动可转向和升降。点按弧形排列的技能施法。"></canvas>
   <div id="splash" role="status"><div class="kicker">SKY HAVOC &nbsp; / &nbsp; 锦城训练基地</div><h2 id="status">正在搭建体素街区</h2><span id="bar"></span><button id="retry" hidden>重新加载</button></div>
  </div>
- <div id="rotate"><div class="kicker">SKY HAVOC &nbsp; / &nbsp; 移动试玩版</div><img alt="捣蛋精灵穿过锦城光环" src="./cover.jpg"><h1>大闹锦城</h1><p>请将手机横过来<br>左手飞行，右手释放魔法</p><button id="turn">保持竖屏，旋转画面</button></div>
+ <div id="rotate"><div class="kicker">SKY HAVOC &nbsp; / &nbsp; 移动试玩版</div><img alt="捣蛋精灵穿过锦城光环" src="./cover.jpg"><h1>大闹锦城</h1><p>请将手机横过来<br>左手移动，右手拖动普攻调整镜头</p><button id="turn">保持竖屏，旋转画面</button></div>
 </main>
 <noscript>请开启 JavaScript 后再打开游戏。</noscript>
-<script type="module" src="./game.js"></script>
+<script type="module" src="./game.js?v=1.1.0"></script>
 </body>
 </html>

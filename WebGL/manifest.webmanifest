@@ -1,0 +1,15 @@
+{
+  "lang": "zh-CN",
+  "name": "捣蛋精灵 · 大闹锦城",
+  "short_name": "大闹锦城",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#071830",
+  "background_color": "#061931",
+  "icons": [
+    { "src": "./icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "./icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
